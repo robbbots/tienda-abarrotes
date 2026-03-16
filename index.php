@@ -1,35 +1,38 @@
 <?php
-// Requerir dependencias
+// Incluimos nuestras clases
 require_once 'Inventario.php';
+require_once 'Perecedero.php';
+require_once 'Limpieza.php';
 
-echo "<h2>Sistema de Gestión de Abarrotes</h2>";
+echo "<h2>Sistema de Gestión de Abarrotes - Versión 2.0 (Herencia)</h2>";
 
-// Inicializar inventario
+// Instanciamos el inventario
 $miInventario = new Inventario();
 
-// Crear productos
-$producto1 = new Producto(1, 'Arroz San Pedro 1kg', 25.50, 50);
-$producto2 = new Producto(2, 'Leche Deslactosada 1L', 28.00, 30);
-$producto3 = new Producto(3, 'Frijol Negro 1kg', 35.00, 20);
+// 1. Instanciamos un Producto normal (Clase Base)
+$productoBase = new Producto(1, 'Frijol Negro 1kg', 35.00, 20);
 
-// Agregar productos al inventario
-$miInventario->agregarProducto($producto1);
-$miInventario->agregarProducto($producto2);
-$miInventario->agregarProducto($producto3);
+// 2. Instanciamos un Producto Perecedero (Subclase)
+//El último parámetro es el atributo exclusivo: la fecha de caducidad
+$productoPerecedero = new Perecedero(2, 'Leche Deslactosada 1L', 28.00, 30, '2026-03-25');
 
-// Mostrar inventario
+// 3. Instanciamos un Producto de Limpieza (Subclase)
+// El último parámetro es la advertencia
+$productoLimpieza = new Limpieza(3, 'Cloro Multiusos 1L', 15.50, 40, 'Tóxico. No ingerir.');
+
+// Agregamos todos al inventario
+//El inventario los acepta a todos porque todos son o heredan de Producto.
+$miInventario->agregarProducto($productoBase);
+$miInventario->agregarProducto($productoPerecedero);
+$miInventario->agregarProducto($productoLimpieza);
+
+// Al mostrar el inventario, PHP llamará automáticamente al método sobrescrito
+// de cada subclase.
 $miInventario->mostrarInventario();
 
-// Prueba: actualizar stock
-echo "<i>Actualizando stock de Arroz (llegaron 15 unidades nuevas)...</i><br><br>";
-$producto1->actualizarStock(15); // +15 unidades
+echo "<h3>--- Notificaciones del Sistema (Métodos Exclusivos) ---</h3>";
 
-// Mostrar inventario actualizado
-$miInventario->mostrarInventario();
+// 4. Prueba del método exclusivo de la subclase Perecedero
+echo "<p>" . $productoPerecedero->verificarEstado() . "</p>";
 
-// Depuración opcional: descomenta para inspeccionar variables
-// echo "<h3>Depuración de variables (var_dump):</h3>";
-// echo "<pre>";
-// var_dump($miInventario);
-// echo "</pre>";
 ?>
