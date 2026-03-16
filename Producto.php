@@ -4,11 +4,11 @@
  * Clase Producto
  */
 class Producto {
-    // Atributos privados
-    private $id;
-    private $nombre;
-    private $precio;
-    private $cantidadEnStock;
+    // Cambiamos privados por protected para permitir acceso desde clases hijas si es necesario
+    protected $id;
+    protected $nombre;
+    protected $precio;
+    protected $cantidadEnStock;
 
     // Constructor
     public function __construct($id, $nombre, $precio, $cantidadEnStock) {
